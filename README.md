@@ -89,5 +89,4 @@ Several optimizations were implemented:
 ## Future Improvements
 
 - Introduce Relay fragments after splitting the details view into smaller components.
-- Use `useQueryLoader` and `usePreloadedQuery` to preload Pokémon details.
 - Add Pokémon search and filtering.
