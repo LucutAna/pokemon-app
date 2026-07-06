@@ -6,20 +6,28 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "schema:pull": "node scripts/pull-schema.mjs",
+    "relay": "relay-compiler",
+    "relay:watch": "relay-compiler --watch"
   },
   "dependencies": {
     "next": "16.2.10",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "react-relay": "^20.1.0",
+    "relay-runtime": "^20.1.0"
   },
   "devDependencies": {
+    "@graphql-inspector/cli": "^6.0.8",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.10",
+    "relay-compiler": "^20.1.0",
+    "relay-compiler-language-typescript": "^15.0.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

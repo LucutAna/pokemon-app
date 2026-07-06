@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import RelayProvider from "@/lib/relay/RelayProvider";
+import { Suspense } from "react";
+import Loading from "./loading";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -27,7 +30,11 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <RelayProvider>
+          <Suspense fallback={<Loading />}>{children}</Suspense>
+        </RelayProvider>
+      </body>
     </html>
   );
 }

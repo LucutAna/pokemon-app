@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Pokémon App
 
-## Getting Started
+A simple Pokémon app built with Next.js, Relay, GraphQL, Tailwind and TypeScript.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+-Infinite scrolling Pokémon list using offset-based pagination (limit / offset)
+-Pokémon details view
+-Loading and error states
+-Relay-powered GraphQL data fetching
+-Responsive layout
+-Optimized image loading with Next.js Image component
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Clone the repository
+   git clone <repository-url>
+   cd <repository-name>
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. Install dependencies
+   `npm install`
 
-## Learn More
+3. Copy `.env` to `.env.local` and set your GraphQL endpoint:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   NEXT_PUBLIC_GRAPHQL_ENDPOINT=https://graphql.pokeapi.co/v1beta2
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. Generate Relay artifacts
+   `npm run relay`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. Start the development server
+   `npm run dev`
 
-## Deploy on Vercel
+The application will be available at:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`http://localhost:3000`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Relay artifacts are generated in `src/lib/generated`.
+
+## Architecture
+
+The application is split into two main areas:
+
+1. Sidebar
+
+- Infinite scrolling Pokémon list
+- Offset-based pagination using limit and offset
+- Loads additional Pokémon as the user scrolls
+
+2. Details View
+
+- Displays the selected Pokémon
+- Shows:
+  - Name
+  - Types
+  - Moves
+  - Sprites
+
+Relay is used as the GraphQL client. Separate queries are used for the Pokémon list and Pokémon details to avoid over-fetching.
+
+## Performance Considerationss
+
+Several optimizations were implemented:
+
+- Offset-based pagination
+- Infinite scrolling with IntersectionObserver
+- Separate queries for list and details
+- Relay cache (store-or-network)
+- Next.js optimized Image
+- Responsive layout
+- Loading and error handling
+- Avoiding unnecessary requests by fetching only the required fields for each view
+
+## Assumptions
+
+- The GraphQL API supports limit and offset pagination.
+- Pokémon are uniquely identified by their id when loading details.
+- Sprite URLs are provided by the GraphQL API.
+
+## Trade-offs
+
+- GraphQL fragments were not introduced because the details view is currently implemented as a single component. As the application grows and the details view is split into smaller components (e.g. Header, Types, Moves, Sprites), fragments would improve maintainability by allowing each component to define its own data dependencies.
+
+- Pokémon details are fetched on demand rather than preloaded. This keeps the initial bundle and network usage smaller, at the cost of a request when selecting a Pokémon.
+
+- The details query intentionally fetches only the fields required by the UI to minimize network payload and avoid over-fetching
+
+## Future Improvements
+
+- Introduce Relay fragments after splitting the details view into smaller components.
+- Use `useQueryLoader` and `usePreloadedQuery` to preload Pokémon details.
+- Add Pokémon search and filtering.
