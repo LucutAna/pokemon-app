@@ -4,12 +4,12 @@ A simple Pokémon app built with Next.js, Relay, GraphQL, Tailwind and TypeScrip
 
 ## Features
 
--Infinite scrolling Pokémon list using offset-based pagination (limit / offset)
--Pokémon details view
--Loading and error states
--Relay-powered GraphQL data fetching
--Responsive layout
--Optimized image loading with Next.js Image component
+- Infinite scrolling Pokémon list using offset-based pagination (limit / offset)
+- Pokémon details view
+- Loading and error states
+- Relay-powered GraphQL data fetching
+- Responsive layout
+- Optimized image loading with Next.js Image component
 
 ## Setup
 
@@ -20,7 +20,7 @@ A simple Pokémon app built with Next.js, Relay, GraphQL, Tailwind and TypeScrip
 2. Install dependencies
    `npm install`
 
-3. Copy `.env` to `.env.local` and set your GraphQL endpoint:
+3. Copy to `.env` and set your GraphQL endpoint:
 
    ```bash
    NEXT_PUBLIC_GRAPHQL_ENDPOINT=https://graphql.pokeapi.co/v1beta2

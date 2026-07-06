@@ -1,6 +1,6 @@
 "use client";
 
-import PokemonList from "./PokemonList";
+import PokemonList from "./PokemonList/PokemonList";
 
 type PokemonSidebarProps = {
   selectedPokemonId: string;
